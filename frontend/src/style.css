@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    'Helvetica Neue',
+    Arial,
+    'Noto Sans',
+    'Apple Color Emoji',
+    'Segoe UI Emoji';
+  background: #06040a;
+}
+
+.font-display {
+  font-family:
+    ui-serif,
+    Georgia,
+    Cambria,
+    'Times New Roman',
+    Times,
+    serif;
+  letter-spacing: -0.02em;
+}
+
+.glow-text {
+  text-shadow:
+    0 0 18px rgba(255, 46, 122, 0.35),
+    0 0 54px rgba(255, 46, 122, 0.18);
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-120vh) translateX(10px) rotate(14deg);
+  }
+}
+
+.animate-float-heart {
+  animation-name: floatHeart;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.heart-cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 9999;
+}
+.heart-cursor::before {
+  content: '❤';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 14px;
+  color: rgba(255, 86, 160, 0.95);
+  filter: drop-shadow(0 10px 20px rgba(255, 46, 122, 0.35));
+  animation: cursorPop 700ms ease-out forwards;
+}
+@keyframes cursorPop {
+  0% {
+    transform: translateY(0) scale(0.9);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-18px) scale(1.35);
+    opacity: 0;
+  }
+}
+
